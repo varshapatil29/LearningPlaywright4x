@@ -20,6 +20,8 @@ LearningPlaywright4x/
 │   ├── 02_multiple_context.ts    # Multiple browser contexts (multi-user)
 │   ├── 03_normal_pw.ts           # Library mode: Browser -> Context -> Page
 │   └── 04_tta-verify.spec.ts     # Open a live site with the test runner
+├── utils/
+│   └── CustomReporter.ts         # TTA-style HTML report generator
 ├── playwright.config.ts          # Test runner config (Chromium project)
 ├── .github/workflows/playwright.yml  # CI: runs tests on push / PR
 └── package.json
@@ -179,9 +181,21 @@ From [playwright.config.ts](playwright.config.ts):
 - `testDir: './tests'`: where tests live.
 - `fullyParallel: true`: tests run in parallel.
 - `retries`: 2 on CI, 0 locally.
-- `reporter: 'html'`: open the report with `npx playwright show-report`.
+- `reporter`: keeps Allure and the TTA-style custom HTML reporter enabled.
+- `utils/CustomReporter.ts`: generates a timestamped HTML report under `tta-report/`; `tta-report/index.html` redirects to the latest report.
+- The upstream AI RCA integration is not included. Failed-test AI verdicts are skipped; flaky comparisons use local run snapshots under `reports/runs/`.
 - `trace: 'on-first-retry'`: records a trace when a test is retried.
 - `projects`: Chromium enabled (Firefox, WebKit, mobile configs are commented out).
+
+## Custom HTML Report
+
+The configured reporters run together: Allure results are written to `allure-results/`, and the custom TTA report is generated at the end of each Playwright test run. Open `tta-report/index.html` in a browser to view the latest report. The report includes run statistics, test details, screenshots, and videos when available.
+
+Run a single test and generate the report:
+
+```bash
+npx playwright test tests/01_Playwright_Basic/01_example.spec.ts
+```
 
 ## Useful Commands
 
@@ -190,10 +204,10 @@ npx playwright test                  # run all spec files
 npx playwright test --headed         # run with a visible browser
 npx playwright test --ui             # interactive UI mode
 npx playwright test --debug          # step through with the inspector
-npx playwright show-report           # open the HTML report
+npx playwright test tests/01_Playwright_Basic/01_example.spec.ts  # run a smoke test
 npx playwright codegen https://sdet.live   # record actions into code
 ```
 
 ## CI
 
-[.github/workflows/playwright.yml](.github/workflows/playwright.yml) runs the suite on every push and pull request to `main` / `master` and uploads the HTML report as a build artifact.
+[.github/workflows/playwright.yml](.github/workflows/playwright.yml) runs the suite on every push and pull request to `main` / `master` and uploads the custom HTML report and Allure results as build artifacts.
