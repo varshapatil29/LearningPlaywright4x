@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-13T16:22:00Z",
+  "generatedOnPlatform": "win32",
+  "projectType": "library",
+  "setup": [
+    {
+      "command": "npm",
+      "args": [
+        "ci"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npx",
+      "args": [
+        "playwright",
+        "test",
+        "tests/01_Playwright_Basic/01_example.spec.ts",
+        "--project=chromium"
+      ],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 180
+    }
+  ]
+}
