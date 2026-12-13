@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-test("Verfiy the error message in the wingify login ", async({ page})=>{
+test("Verify the error message in the wingify login ", async({ page})=>{
 
 
     await page.goto("https://app.wingify.com/#/login");
@@ -14,7 +14,7 @@ test("Verfiy the error message in the wingify login ", async({ page})=>{
     await page.getByRole('button', { name: 'Sign in', exact: true })
 
 
-    await page.pause();
+   // await page.pause();
 
 
 
