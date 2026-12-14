@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+
+
+
+test('Verify TTA cart locked out user', async ({ page }) => {
+    await test.step('Enter username', async () => {
+        await page.goto('https://app.thetestingacademy.com/playwright/ttacart/');
+
+        const userName = page.getByPlaceholder('Username', { exact: true });
+        await userName.fill('locked_out_user');
+    });
+
+    await test.step('Enter password', async () => {
+        const password = page.getByRole('textbox', { name: 'Password' });
+        await password.fill('tta_secret');
+    });
+
+    await test.step('Click Login button', async () => {
+        const loginButton = page.getByRole('button', { name: 'Login' });
+        await loginButton.click();
+    });
+
+    let errorMessage: string | null;
+
+    await test.step('Fetch the error message', async () => {
+        errorMessage = await page.getByRole('alert').textContent();
+        console.log(`Error Message is: ${errorMessage}`);
+    });
+
+    await test.step('Verify the locked-out user error', async () => {
+        expect(errorMessage).toBe('Epic sadface: Sorry, this user has been locked out.');
+    });
+});

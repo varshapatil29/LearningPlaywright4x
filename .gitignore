@@ -9,3 +9,5 @@ node_modules/
 /tta-report/
 /reports/runs/
 /allure-results/
+.env
+/user-session.json
