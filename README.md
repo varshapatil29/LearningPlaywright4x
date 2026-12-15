@@ -1,6 +1,6 @@
 # Learning Playwright 4x
 
-Hands-on Playwright examples in TypeScript, covering browser contexts, test annotations, code generation, navigation, locator strategies, and login/form validation. Playwright test runs produce a TTA HTML report and Allure results.
+Hands-on Playwright examples and UI tests in TypeScript. The project progresses from basic browser and context management through test annotations, code generation, navigation, locators, session storage, and custom reporting. Dated task suites exercise real practice sites, including a BrowserStack demo purchase flow. Playwright test runs produce a TTA HTML report and Allure results.
 
 ## Setup
 
@@ -8,8 +8,10 @@ Hands-on Playwright examples in TypeScript, covering browser contexts, test anno
 git clone https://github.com/varshapatil29/LearningPlaywright4x.git
 cd LearningPlaywright4x
 npm ci
-npx playwright install
+npx playwright install chromium
 ```
+
+There are no `npm` scripts defined in `package.json`; use the `npx` commands below.
 
 ## Project Structure
 
@@ -37,17 +39,49 @@ LearningPlaywright4x/
 │       ├── 13_PW_Locators_Wingify.spec.ts
 │       ├── 14_PW_Locators_CURA.spec.ts
 │       └── 15_TTA_Cart_Login.spec.ts
+│   ├── 07_Session_Storage/
+│   │   ├── 16_TestWingifyDashboard.spec.ts
+│   │   └── SessionStorage.ts
+│   ├── 08_CustomReporter/
+│   │   └── 17_TTACart_CustomReporter.spec.ts
+│   ├── 09_Multiple_Element_Filter/
+│   │   ├── 18_ME.spec.ts
+│   │   ├── 19_ME_Footer.spec.ts
+│   │   └── 20_ME_Filter.spec.ts
+│   ├── 10_Webtables/
+│   │   ├── 21_WT.spec.ts
+│   │   └── 22_WT_PW_Filter.spec.ts
 │   └── Task/
 │       ├── 02_Dec_26/
 │       ├── 04_Dec_26/
 │       ├── 07_Dec_26/
-│       └── 09_Dec_26/Login_SalesForce.spec.ts
+│       ├── 09_Dec_26/Login_SalesForce.spec.ts
+│       ├── 11_Dec_26/BrowserStackDemo.spec.ts
+│       └── 14_Dec_26/
+│           ├── Task1.spec.ts
+│           └── Task2.spec.ts
 ├── utils/
 │   └── CustomReporter.ts             # Generates the TTA HTML report
 ├── playwright.config.ts              # Chromium test runner configuration
+├── package.json                      # Project dependencies
 ├── .github/workflows/playwright.yml  # Tests on push / pull request
-└── package.json
+└── tsconfig.json
 ```
+
+### Overall test suite
+
+| Area | Coverage |
+|---|---|
+| `01_Playwright_Basic` | Basic tests, browser contexts, pages, and using Playwright as a library |
+| `02_Test_Annotations` | Test annotations and grouping with `test.describe()` |
+| `03_Playwright_Codegen` | Code-generated cart login example |
+| `04_BCP_Browser_BrowserContext_Page` | Browser, context, page, viewport, locale, and device settings |
+| `05_Locator_Commands` and `06_Playwright_Locators` | Navigation and locator strategies across practice forms |
+| `07_Session_Storage` | Saving and reusing authenticated browser storage state |
+| `08_CustomReporter` | Named test steps and per-step screenshots in the custom TTA report |
+| `09_Multiple_Element_Filter` | Filtering link locators and reading footer links |
+| `10_Webtables` | Finding table rows and validating cell data |
+| `Task` | Dated practice tasks, including Salesforce checks, the BrowserStack demo purchase flow, and webtable exercises |
 
 ## How browsers, contexts, and pages fit together
 
@@ -243,15 +277,49 @@ npx playwright test tests/05_Locator_Commands/10_TC_Navigation.spec.ts
 npx playwright test tests/Task/09_Dec_26/Login_SalesForce.spec.ts --project=chromium
 ```
 
-## Run a test and open its report
+### BrowserStack demo purchase flow
 
-From the repository root, run the locked-out login case in Chromium.
+[BrowserStackDemo.spec.ts](tests/Task/11_Dec_26/BrowserStackDemo.spec.ts) covers the demo storefront end to end: sign in with the site's demo account, add an iPhone 12 to the cart, open checkout, submit shipping details, and verify the confirmation and order item. The flow is split into named `test.step()` sections and its screenshots are saved under `ScreenshotsBS/`.
 
 ```bash
-npx playwright test tests/06_Playwright_Locators/15_TTA_Cart_Login.spec.ts --project=chromium
+npx playwright test tests/Task/11_Dec_26/BrowserStackDemo.spec.ts --project=chromium
 ```
 
-Open `tta-report/index.html` in a browser to see the latest run. Select a test name to inspect its logs, screenshot, and video. Earlier runs are listed in `tta-report/history.html`.
+### Webtable exercises
+
+The webtable examples demonstrate row filtering, pagination, reading table cells, and selecting a row checkbox. [Task1.spec.ts](tests/Task/14_Dec_26/Task1.spec.ts) locates the employee table by its accessible name, verifies the Kabir Khan row exists, checks the employee's checkbox, and logs the employee details. Those `console.log()` messages appear in the TTA report under **Test Logs** after expanding the test details.
+
+Run the employee-table test directly:
+
+```bash
+npx playwright test tests/Task/14_Dec_26/Task1.spec.ts --project=chromium
+```
+
+### Session storage exercise
+
+The Wingify session-storage example uses a local `.env` file with `VWO_USER` and `VWO_PASS` to create `user-session.json`. Keep the credentials and generated session state local; both files are ignored by Git. Create `.env` in the repository root with your own credentials, then create the state and run the test:
+
+```bash
+VWO_USER=your-email
+VWO_PASS=your-password
+```
+
+```bash
+npx tsx tests/07_Session_Storage/SessionStorage.ts
+npx playwright test tests/07_Session_Storage/16_TestWingifyDashboard.spec.ts --project=chromium --headed
+```
+
+The dashboard test currently calls `page.pause()`, so resume it from the Playwright Inspector when running headed.
+
+## Run a test and open its report
+
+From the repository root, run an individual spec in Chromium. For example:
+
+```bash
+npx playwright test tests/Task/11_Dec_26/BrowserStackDemo.spec.ts --project=chromium
+```
+
+The configured reporters write Allure results to `allure-results/` and the TTA custom HTML report to `tta-report/`. Open `tta-report/index.html` to view the latest run; timestamped reports and run history are also available there. The custom report displays test steps, status, logs, and available screenshot/video attachments.
 
 ```powershell
 Invoke-Item .\tta-report\index.html
@@ -280,8 +348,8 @@ From [playwright.config.ts](playwright.config.ts):
 - `forbidOnly: !!process.env.CI`: CI rejects accidental `test.only()` calls.
 - `retries`: 2 on CI, 0 locally.
 - Normal runs use Allure and the TTA HTML reporter. Discovery with `--list` prints test names to the terminal.
-- Playwright captures screenshots and video for each test using the page fixture. It collects a trace on the first retry.
-- `projects`: Chromium enabled (Firefox, WebKit, mobile configs are commented out).
+- The default page fixture captures screenshots and video, and collects a trace on the first retry. Individual tests can override these settings.
+- `projects`: Chromium is enabled; Firefox, WebKit, mobile, and branded-browser configurations are commented out.
 
 ## Useful Commands
 
@@ -292,11 +360,13 @@ npx playwright test --headed         # run with a visible browser
 npx playwright test --ui             # interactive UI mode
 npx playwright test --debug          # step through with the inspector
 npx playwright test tests/Task/09_Dec_26/Login_SalesForce.spec.ts --project=chromium
+npx playwright test tests/Task/11_Dec_26/BrowserStackDemo.spec.ts --project=chromium
+npx playwright test tests/Task/14_Dec_26/Task1.spec.ts --project=chromium
 npx playwright codegen https://sdet.live   # record actions into code
 ```
 
 ## CI
 
-GitHub Actions runs the suite on pushes and pull requests to `main` or `master`. Download the `playwright-reports` artifact from the workflow run for the TTA HTML report and Allure results. [View the workflow.](.github/workflows/playwright.yml)
+GitHub Actions runs `npx playwright test` on pushes and pull requests to `main` or `master`. Download the `playwright-reports` artifact from the workflow run for the TTA HTML report and Allure results. [View the workflow.](.github/workflows/playwright.yml)
 
-The browser examples visit public practice sites and require internet access. The annotation lesson includes an expected failure to demonstrate `test.fail()`. Playwright treats it as an expected outcome; the TTA report may still show the assertion under **Failed**.
+The browser examples visit public practice sites and require internet access. The session-storage lesson requires local Wingify credentials and generated state; its `page.pause()` is interactive and should be resumed in headed mode. The annotation lesson includes an expected failure to demonstrate `test.fail()`. Playwright treats it as an expected outcome; the TTA report may still show the assertion under **Failed**.
