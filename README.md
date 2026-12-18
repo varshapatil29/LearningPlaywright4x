@@ -50,16 +50,25 @@ LearningPlaywright4x/
 │   │   └── 20_ME_Filter.spec.ts
 │   ├── 10_Webtables/
 │   │   ├── 21_WT.spec.ts
-│   │   └── 22_WT_PW_Filter.spec.ts
+│   │   ├── 22_WT_PW_Filter.spec.ts
+│   │   ├── 23_WT.spec.ts
+│   │   ├── 24_WT_Checkbox.spec.ts
+│   │   ├── 25_WT_Pagination.spec.ts
+│   │   └── 26_WT_Pagination.spec.ts
+│   ├── 11_Web_Select_DropDown/
+│   │   ├── 27_DropDown.spec.ts
+│   │   ├── 28_L1_DropDown.spec.ts
+│   │   └── 28_L2_DropDown.spec.ts
 │   └── Task/
 │       ├── 02_Dec_26/
 │       ├── 04_Dec_26/
 │       ├── 07_Dec_26/
 │       ├── 09_Dec_26/Login_SalesForce.spec.ts
 │       ├── 11_Dec_26/BrowserStackDemo.spec.ts
-│       └── 14_Dec_26/
-│           ├── Task1.spec.ts
-│           └── Task2.spec.ts
+│       ├── 14_Dec_26/
+│       │   ├── Task1.spec.ts
+│       │   └── Task2.spec.ts
+│       └── 16_Dec_26/OrangeHRM.spec.ts
 ├── utils/
 │   └── CustomReporter.ts             # Generates the TTA HTML report
 ├── playwright.config.ts              # Chromium test runner configuration
@@ -80,8 +89,9 @@ LearningPlaywright4x/
 | `07_Session_Storage` | Saving and reusing authenticated browser storage state |
 | `08_CustomReporter` | Named test steps and per-step screenshots in the custom TTA report |
 | `09_Multiple_Element_Filter` | Filtering link locators and reading footer links |
-| `10_Webtables` | Finding table rows and validating cell data |
-| `Task` | Dated practice tasks, including Salesforce checks, the BrowserStack demo purchase flow, and webtable exercises |
+| `10_Webtables` | Reading table data, selecting rows, and finding employee records across paginated tables |
+| `11_Web_Select_DropDown` | Selecting options in native, searchable, multi-select, and async dropdowns |
+| `Task` | Dated practice tasks, including Salesforce checks, the BrowserStack demo purchase flow, webtable exercises, and OrangeHRM employee management |
 
 ## How browsers, contexts, and pages fit together
 
@@ -287,12 +297,34 @@ npx playwright test tests/Task/11_Dec_26/BrowserStackDemo.spec.ts --project=chro
 
 ### Webtable exercises
 
-The webtable examples demonstrate row filtering, pagination, reading table cells, and selecting a row checkbox. [Task1.spec.ts](tests/Task/14_Dec_26/Task1.spec.ts) locates the employee table by its accessible name, verifies the Kabir Khan row exists, checks the employee's checkbox, and logs the employee details. Those `console.log()` messages appear in the TTA report under **Test Logs** after expanding the test details.
+The webtable examples demonstrate reading table rows and cells, selecting a row checkbox, and finding employee records across pages. [Task1.spec.ts](tests/Task/14_Dec_26/Task1.spec.ts) locates the employee table by its accessible name, verifies the Kabir Khan row exists, checks the employee's checkbox, and logs the employee details. Those `console.log()` messages appear in the TTA report under **Test Logs** after expanding the test details.
 
 Run the employee-table test directly:
 
 ```bash
 npx playwright test tests/Task/14_Dec_26/Task1.spec.ts --project=chromium
+```
+
+The newer webtable examples are in [tests/10_Webtables/](tests/10_Webtables/). The pagination examples search for named employee rows and read their email and country.
+
+```bash
+npx playwright test tests/10_Webtables/ --project=chromium
+```
+
+### Dropdown exercises
+
+The dropdown examples in [tests/11_Web_Select_DropDown/](tests/11_Web_Select_DropDown/) cover a native HTML select, searchable language and experience selectors, and single, multi, creatable, and asynchronous select boxes.
+
+```bash
+npx playwright test tests/11_Web_Select_DropDown/ --project=chromium
+```
+
+### OrangeHRM employee lifecycle
+
+[OrangeHRM.spec.ts](tests/Task/16_Dec_26/OrangeHRM.spec.ts) signs in to the public OrangeHRM demo, creates an employee with a unique last name, searches for and verifies the employee, then deletes the test employee and checks the success message.
+
+```bash
+npx playwright test tests/Task/16_Dec_26/OrangeHRM.spec.ts --project=chromium
 ```
 
 ### Session storage exercise
@@ -348,7 +380,7 @@ From [playwright.config.ts](playwright.config.ts):
 - `forbidOnly: !!process.env.CI`: CI rejects accidental `test.only()` calls.
 - `retries`: 2 on CI, 0 locally.
 - Normal runs use Allure and the TTA HTML reporter. Discovery with `--list` prints test names to the terminal.
-- The default page fixture captures screenshots and video, and collects a trace on the first retry. Individual tests can override these settings.
+- Runs use a visible Chromium browser with a 1920 × 1080 viewport. The default page fixture captures screenshots and video, and collects a trace on the first retry. Individual tests can override these settings.
 - `projects`: Chromium is enabled; Firefox, WebKit, mobile, and branded-browser configurations are commented out.
 
 ## Useful Commands
