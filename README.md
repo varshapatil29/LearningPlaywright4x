@@ -59,6 +59,23 @@ LearningPlaywright4x/
 │   │   ├── 27_DropDown.spec.ts
 │   │   ├── 28_L1_DropDown.spec.ts
 │   │   └── 28_L2_DropDown.spec.ts
+│   ├── 12_iframe_Windows/
+│   │   ├── 29_iframe.spec.ts
+│   │   ├── 30_FrameSet.spec.ts
+│   │   ├── 31_Nestsed_Frame.spec.ts
+│   │   └── 32_Windows.spec.ts
+│   ├── 13_JS_Alerts/
+│   │   ├── 33_Simple_Alert.spec.ts
+│   │   ├── 34_Confirmation_Alert.spec.ts
+│   │   └── 35_Prompt.Alert.spec.ts
+│   ├── 14_SVG/
+│   │   ├── 36_SVG_Basic.spec.ts
+│   │   ├── 37_SVG_Advance.spec.ts
+│   │   ├── 38_SVG_Advance.spec.ts
+│   │   ├── 39_SVG_Map_Advance.spec.ts
+│   │   └── 40_SVG_Optimized_Map_Advance.spec.ts
+│   ├── 15_Shadow_DOM/
+│   │   └── 41_Shadow_DOM.spec.ts
 │   └── Task/
 │       ├── 02_Dec_26/
 │       ├── 04_Dec_26/
@@ -91,6 +108,10 @@ LearningPlaywright4x/
 | `09_Multiple_Element_Filter` | Filtering link locators and reading footer links |
 | `10_Webtables` | Reading table data, selecting rows, and finding employee records across paginated tables |
 | `11_Web_Select_DropDown` | Selecting options in native, searchable, multi-select, and async dropdowns |
+| `12_iframe_Windows` | Working with single, multiple, and nested frames, and switching between windows |
+| `13_JS_Alerts` | Accepting JavaScript alerts, confirmation dialogs, and prompts |
+| `14_SVG` | Interacting with SVG shapes, charts, and map elements |
+| `15_Shadow_DOM` | Locating and interacting with elements inside nested shadow roots |
 | `Task` | Dated practice tasks, including Salesforce checks, the BrowserStack demo purchase flow, webtable exercises, and OrangeHRM employee management |
 
 ## How browsers, contexts, and pages fit together
@@ -295,6 +316,12 @@ npx playwright test tests/Task/09_Dec_26/Login_SalesForce.spec.ts --project=chro
 npx playwright test tests/Task/11_Dec_26/BrowserStackDemo.spec.ts --project=chromium
 ```
 
+The BrowserStack flow captures these screenshots:
+
+![BrowserStack demo after login](ScreenshotsBS/01_LoggedIn_Successfully.png)
+![BrowserStack demo with product in cart](ScreenshotsBS/02_Product_Added_to_Cart.png)
+![BrowserStack demo order confirmation](ScreenshotsBS/03_Order_Placed_successfully.png)
+
 ### Webtable exercises
 
 The webtable examples demonstrate reading table rows and cells, selecting a row checkbox, and finding employee records across pages. [Task1.spec.ts](tests/Task/14_Dec_26/Task1.spec.ts) locates the employee table by its accessible name, verifies the Kabir Khan row exists, checks the employee's checkbox, and logs the employee details. Those `console.log()` messages appear in the TTA report under **Test Logs** after expanding the test details.
@@ -317,6 +344,17 @@ The dropdown examples in [tests/11_Web_Select_DropDown/](tests/11_Web_Select_Dro
 
 ```bash
 npx playwright test tests/11_Web_Select_DropDown/ --project=chromium
+```
+
+### Iframes, windows, JavaScript dialogs, SVG, and Shadow DOM
+
+The newer lessons cover iframe and nested-frame locators, popup windows, JavaScript alert/confirm/prompt handling, SVG shapes and maps, and nested Shadow DOM elements.
+
+```bash
+npx playwright test tests/12_iframe_Windows/ --project=chromium
+npx playwright test tests/13_JS_Alerts/ --project=chromium
+npx playwright test tests/14_SVG/ --project=chromium
+npx playwright test tests/15_Shadow_DOM/ --project=chromium
 ```
 
 ### OrangeHRM employee lifecycle
